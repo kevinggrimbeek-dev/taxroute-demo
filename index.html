@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxRoute — Intake and assessment prototype</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">↗</span><span>taxroute<span class="brand-dot">.</span></span></div><span class="preview"><i></i> Concept demo</span></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">TAX SERVICE OPERATIONS</div>
+  <h1>Right return.<br>Right level of service.</h1>
+  <p>A simpler way to route US tax clients to assisted automation, CPA review, or specialist handling based on their intake.</p>
+</section>
+<section class="demo-bar"><div><strong>Try a fictional client</strong><small>Choose a scenario to explore the workflow.</small></div><div id="scenario-buttons" class="scenarios"></div></section>
+<div class="workspace">
+  <section class="panel intake">
+    <div class="panel-head"><div><span class="kicker">CLIENT INTAKE</span><h2 id="client-title">Domestic employee</h2><p id="client-description"></p></div><button class="subtle" id="reset" type="button">Reset</button></div>
+    <div class="section-title"><b>01</b><h3>Reported information</h3></div>
+    <div class="inputs"><label>Gross income (USD)<input id="income" type="number" min="0" step="100" inputmode="decimal"></label><label>Federal tax withheld (USD)<input id="withholding" type="number" min="0" step="100" inputmode="decimal"></label></div>
+    <label class="check documents"><input type="checkbox" id="documents"><span><strong>Records marked complete</strong><small>Fictional source documents available and reconciled.</small></span></label>
+    <div class="section-title"><b>02</b><h3>Complexity indicators</h3></div>
+    <p class="helper">Toggle a condition to see how the route changes. These are illustrative service flags, not legal rules.</p>
+    <div id="flags" class="flags"></div>
+    <div class="privacy">No real personal or tax information is needed. Do not enter client data.</div>
+  </section>
+  <div class="side">
+    <section class="panel recommendation" aria-live="polite">
+      <div class="panel-head"><span class="kicker">RECOMMENDED ROUTE</span><span class="tag" id="tier-tag"></span></div>
+      <h2 id="tier-title"></h2><div class="price" id="tier-price"></div><div class="price-note">Illustrative starting price · USD</div>
+      <div class="rule"></div><h3>Why this route?</h3><ul id="reasons"></ul>
+      <div class="status" id="status"></div>
+      <button id="advance" type="button" class="primary"></button><small id="workflow-note" class="workflow-note"></small>
+    </section>
+    <section class="panel draft" aria-live="polite"><div class="panel-head"><div><span class="kicker">ASSESSMENT PREVIEW</span><h2>Draft case summary</h2></div></div><div id="draft-content"></div></section>
+  </div>
+</div>
+<section class="section-plans"><div><span class="kicker">SERVICE MODEL</span><h2>Three ways to serve the same market.</h2><p class="helper">Illustrative scope and starting prices. Human approval remains in every path.</p></div><div class="plan-grid" id="plan-grid"></div></section>
+<section class="business"><div><span class="kicker">OPERATING MODEL</span><h2>What could automation change?</h2><p>Adjust the mix to explore the commercial hypothesis. All figures are assumptions, not forecasts or profit.</p></div><div class="mix-controls"><label>Annual cases<input id="volume" type="number" min="0" max="1000000" step="100" value="1000"></label><label>Auto-assisted mix <strong id="mix-label">60%</strong><input id="mix" type="range" min="0" max="90" value="60"></label><small>Remaining cases split 75% CPA, 25% specialist.</small></div><div class="metrics" id="metrics" aria-live="polite"></div><div class="mix-bar" id="mix-bar"></div><div class="legend" id="mix-legend"></div></section>
+<footer><strong>TaxRoute</strong> is an independent prototype, not a tax preparation product. No actual tax calculation, document integration, data storage, or electronic filing. Pricing and routing require professional validation.</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
