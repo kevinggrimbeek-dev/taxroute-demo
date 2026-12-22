@@ -1,0 +1,13 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { assess, samples } from './engine.mjs';
+test('routine complete case routes to auto-assisted review',()=>{const r=assess(samples.simple);assert.equal(r.tier,'auto');assert.equal(r.mockBalance,800);assert.equal(r.mockReady,true)});
+test('foreign income routes to CPA, blocks mock calculation',()=>{const r=assess(samples.standard);assert.equal(r.tier,'cpa');assert.equal(r.mockBalance,null)});
+test('specialist indicators override ordinary flags',()=>assert.equal(assess(samples.complex).tier,'complex'));
+test('missing records prevents assisted automation',()=>assert.equal(assess({...samples.simple,documents:false}).tier,'cpa'));
+test('unknown answers prevent assisted automation',()=>assert.equal(assess({...samples.simple,foreign:undefined}).tier,'cpa'));
+test('foreign accounts independently route to specialist',()=>assert.equal(assess({...samples.simple,accounts:true}).tier,'complex'));
+test('invalid reported amount prevents assisted automation',()=>assert.equal(assess({...samples.simple,income:NaN}).tier,'cpa'));
+test('no mock liability means no output amount',()=>assert.equal(assess({...samples.simple,mockLiability:null}).mockBalance,null));
+test('no human filing or approval step is bypassed',()=>assert.match(assess(samples.simple).status,/reviewer sign-off/));
+test('fictional amount due is correctly signed',()=>assert.equal(assess({...samples.simple,withholding:5000}).mockBalance,-3400));
